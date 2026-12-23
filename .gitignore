@@ -1,0 +1,17 @@
+# Build output
+/DiskInfo.exe
+/dist/
+/ref48/
+/ci-sources.rsp
+
+# Local runtime config (per-machine drive selection, position, thresholds)
+/diskinfo.json
+
+# Scratch / probe artifacts
+/probe*/
+/*.png
+*-DiskInfo.exe
+
+# Bundled third-party binaries are fetched by CI, not committed
+/bundle/smartctl.exe
+/bundle/drivedb.h
