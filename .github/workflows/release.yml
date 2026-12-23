@@ -66,9 +66,12 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          # Idempotent: a release may already exist for this tag (e.g. auto-created
+          # when the tag was pushed). Drop it first, then create fresh with the zip.
+          # NOTE: this gh version has no --clobber flag for `release create`.
+          gh release delete "${GITHUB_REF_NAME}" --yes 2>/dev/null || true
           gh release create "${GITHUB_REF_NAME}" \
             "dist/DiskInfo-portable.zip" \
             --title "DiskInfo ${GITHUB_REF_NAME}" \
             --notes "Portable Windows build of the disk temperature widget. Unzip and run DiskInfo.exe." \
-            --prerelease \
-            --clobber
+            --prerelease
