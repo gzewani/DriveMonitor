@@ -1,4 +1,4 @@
-# DiskInfo — виджет температуры дисков
+# DriveMonitor — виджет температуры дисков
 
 Лёгкий портативный виджет для Windows: показывает текущую температуру выбранного
 накопителя (SMART), держится поверх других окон и предупреждает о перегреве или
@@ -24,9 +24,9 @@
 
 ## Установка
 
-1. Скачайте последний релиз `DiskInfo-portable.zip`.
+1. Скачайте последний релиз `DriveMonitor-portable.zip`.
 2. Распакуйте в любую папку.
-3. Запустите `DiskInfo.exe`.
+3. Запустите `DriveMonitor.exe`.
 
 Для чтения SMART используется [smartmontools](https://www.smartmontools.org/)
 (`smartctl.exe`, лицензия GPL). В portable-архиве он уже лежит рядом с приложением,
@@ -58,8 +58,8 @@
 Требуется любой .NET SDK (для компилятора Roslyn) и Windows.
 
 ```bat
-build.bat        :: собирает DiskInfo.exe
-package.bat      :: складывает в dist\DiskInfo portable-папку и dist\DiskInfo-portable.zip
+build.bat        :: собирает DriveMonitor.exe
+package.bat      :: складывает в dist\DriveMonitor portable-папку и dist\DriveMonitor-portable.zip
 ```
 
 `build.bat` ищет `csc.dll` в самом новом установленном .NET SDK и ссылается на
@@ -71,14 +71,14 @@ package.bat      :: складывает в dist\DiskInfo portable-папку и
 push тега вида `v*`:
 
 ```bat
-git tag v1.0.0
-git push origin v1.0.0
+git tag v1.1.0
+git push origin v1.1.0
 ```
 
 Action сам:
 - скачает официальные сборки smartmontools 7.5 (`smartctl.exe` и `drivedb.h`);
 - восстановит reference assemblies .NET Framework 4.8 через NuGet;
-- скомпилирует `DiskInfo.exe`;
+- скомпилирует `DriveMonitor.exe`;
 - соберёт portable-ZIP и опубликует его в Releases.
 
 Для локальной сборки на «чистой» машине (без .NET Framework reference assemblies)

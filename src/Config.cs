@@ -28,7 +28,7 @@ namespace DiskInfo
     {
         public static string ConfigFile
         {
-            get { return Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "diskinfo.json"); }
+            get { return Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "drivemonitor.json"); }
         }
 
         public static AppConfig Load()

@@ -1,7 +1,7 @@
 @echo off
 setlocal
 
-rem Builds DiskInfo.exe with Roslyn from the newest installed .NET SDK.
+rem Builds DriveMonitor.exe with Roslyn from the newest installed .NET SDK.
 rem The in-box csc.exe (v4.0.30319) only supports C# 5, while the sources use C# 8.
 
 set "ROOT=%~dp0"
@@ -24,7 +24,7 @@ echo Compiler: %CSC%
 
 dotnet "%CSC%" -nologo -utf8output -nostdlib+ -noconfig -target:winexe -platform:x64 ^
   -win32manifest:"%ROOT%src\app.manifest" ^
-  -out:"%ROOT%DiskInfo.exe" ^
+  -out:"%ROOT%DriveMonitor.exe" ^
   -r:"%FW%\mscorlib.dll" ^
   -r:"%FW%\System.dll" ^
   -r:"%FW%\System.Core.dll" ^
@@ -39,6 +39,6 @@ if errorlevel 1 (
     exit /b 1
 )
 
-echo OK: %ROOT%DiskInfo.exe
+echo OK: %ROOT%DriveMonitor.exe
 endlocal
 exit /b 0

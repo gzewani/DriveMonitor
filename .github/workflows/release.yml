@@ -21,7 +21,7 @@ jobs:
         with:
           dotnet-version: '8.0.x'
 
-      - name: Compile DiskInfo.exe
+      - name: Compile DriveMonitor.exe
         shell: pwsh
         run: ./ci-compile.ps1
 
@@ -71,7 +71,6 @@ jobs:
           # NOTE: this gh version has no --clobber flag for `release create`.
           gh release delete "${GITHUB_REF_NAME}" --yes 2>/dev/null || true
           gh release create "${GITHUB_REF_NAME}" \
-            "dist/DiskInfo-portable.zip" \
-            --title "DiskInfo ${GITHUB_REF_NAME}" \
-            --notes "Portable Windows build of the disk temperature widget. Unzip and run DiskInfo.exe." \
-            --prerelease
+            "dist/DriveMonitor-portable.zip" \
+            --title "DriveMonitor ${GITHUB_REF_NAME}" \
+            --notes "Portable Windows build of the disk temperature widget. Unzip and run DriveMonitor.exe."

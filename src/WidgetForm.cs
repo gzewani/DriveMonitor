@@ -136,7 +136,7 @@ namespace DiskInfo
         }
 
         const string RunKeyPath = @"Software\Microsoft\Windows\CurrentVersion\Run";
-        const string RunValueName = "DiskInfoTemperatureWidget";
+        const string RunValueName = "DriveMonitorAutoStart";
 
         // Автозапуск сверяется с конфигом при каждом старте: если portable-папку
         // перенесли, в Run должен лежать актуальный путь, а не старый.

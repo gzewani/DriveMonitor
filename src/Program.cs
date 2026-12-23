@@ -9,7 +9,7 @@ namespace DiskInfo
 {
     static class Program
     {
-        const string MutexName = @"Local\DiskInfoTemperatureWidget";
+        const string MutexName = @"Local\DriveMonitorWidget";
 
         [STAThread]
         static int Main(string[] args)
@@ -102,7 +102,7 @@ namespace DiskInfo
 
 
 
-        // Картинка трей-значка в PNG: DiskInfo.exe --icon [out.png]
+        // Картинка трей-значка в PNG: DriveMonitor.exe --icon [out.png]
         static int RenderIcon(string[] args)
         {
             AppConfig cfg = ConfigStore.Load();
@@ -119,7 +119,7 @@ namespace DiskInfo
         }
 
         // Рендер кадра виджета в PNG без окна и без захвата экрана:
-        // DiskInfo.exe --render [warnTemp] [critTemp] [out.png]
+        // DriveMonitor.exe --render [warnTemp] [critTemp] [out.png]
         static int Render(string[] args)
         {
             AppConfig cfg = ConfigStore.Load();

@@ -1,4 +1,4 @@
-# Compiles DiskInfo.exe on a clean Windows runner.
+# Compiles DriveMonitor.exe on a clean Windows runner.
 #
 # The in-box csc.exe (v4.0.30319) only understands C# 5, so the build uses the
 # Roslyn compiler shipped with a .NET SDK. On a fresh GitHub runner the .NET
@@ -52,7 +52,7 @@ $rsp = Join-Path $root 'ci-sources.rsp'
 Set-Content -LiteralPath $rsp -Value $sources -Encoding UTF8
 
 # --- compile ---
-$out = Join-Path $root 'DiskInfo.exe'
+$out = Join-Path $root 'DriveMonitor.exe'
 $manifest = Join-Path $srcDir 'app.manifest'
 $refs = @(
     'mscorlib.dll', 'System.dll', 'System.Core.dll', 'System.Drawing.dll',
