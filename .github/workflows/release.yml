@@ -70,4 +70,5 @@ jobs:
             "dist/DiskInfo-portable.zip" \
             --title "DiskInfo ${GITHUB_REF_NAME}" \
             --notes "Portable Windows build of the disk temperature widget. Unzip and run DiskInfo.exe." \
-            --prerelease
+            --prerelease \
+            --clobber
